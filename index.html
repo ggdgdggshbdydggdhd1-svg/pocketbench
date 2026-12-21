@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocketbench · 口袋工具箱</title>
+<link rel="stylesheet" href="style.css">
+<header><b><i></i>Pocketbench</b><small>●　离线可用</small></header>
+<main>
+<p class="eyebrow">POCKET TOOLS　 /　 01 — 03</p>
+<h1>口袋工具箱<span>.</span></h1>
+<p>三个轻量小工具。所有计算都在当前浏览器完成。</p>
+<nav><a href="#cost">01　成本比较</a><a href="#split">02　长文分段</a><a href="#links">03　链接清理</a></nav>
+<section id="cost">
+<h2>一个月要花多少钱？</h2>
+<p>按每月 30 天估算。预填数字仅作示例，可改成服务商的实际报价。</p>
+<div class="grid">
+<label>每日请求数<input value="100" type="number" min="0"></label>
+<label>单次输入 Token<input value="2000" type="number" min="0"></label>
+<label>单次输出 Token<input value="500" type="number" min="0"></label>
+</div>
+<h3>每百万 Token 单价 · 美元</h3>
+<div class="rates">
+<label>A 输入<input value="2.5" type="number" step="any" min="0"></label>
+<label>A 输出<input value="10" type="number" step="any" min="0"></label>
+<label>B 输入<input value="0.5" type="number" step="any" min="0"></label>
+<label>B 输出<input value="2" type="number" step="any" min="0"></label>
+</div>
+<output id="totals"></output>
+</section>
+<section id="split" hidden>
+<h2>把长文切成小段</h2>
+<p>按 Unicode 码点计数，优先在句末或换行处分段。字符数与 Token 数不同。</p>
+<label>每段最多字符数<input type="number" min="1" value="800" id="limit"></label>
+<label>原文<textarea id="story" placeholder="在这里粘贴文字…"></textarea></label>
+<div class="row"><button id="divide">开始分段</button><small id="count" aria-live="polite"></small></div>
+<div id="pieces"></div>
+</section>
+<section id="links" hidden>
+<h2>给分享链接瘦身</h2>
+<p>删除常见的 utm_*、fbclid、gclid 等追踪参数，保留其他参数与锚点。请勿处理签名链接。</p>
+<label>每行一个网址<textarea id="source">https://example.com/read?id=42&amp;utm_source=news#intro</textarea></label>
+<label>清理结果<textarea id="result" readonly></textarea></label>
+<div class="row"><button id="copy">复制结果</button><small id="changed" aria-live="polite"></small></div>
+</section>
+<footer>POCKETBENCH　/　V1.0　　·　　无登录　无追踪　无外部依赖</footer>
+</main>
+<script src="tools.js"></script>
+<script src="app.js"></script>
+</html>
